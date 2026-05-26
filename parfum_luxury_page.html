@@ -1,0 +1,521 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .pf-root {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    background: #0b0a08;
+    color: #e8e0d4;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .pf-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 48px;
+    border-bottom: 0.5px solid rgba(200,180,140,0.15);
+    letter-spacing: 0.2em;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: rgba(232,224,212,0.5);
+  }
+
+  .pf-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: #e8e0d4;
+    text-transform: uppercase;
+  }
+
+  .pf-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+    padding: 0 48px;
+    gap: 0;
+    align-items: center;
+    position: relative;
+  }
+
+  .pf-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 40% 60% at 70% 50%, rgba(180,140,80,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .pf-hero-text { padding: 60px 0; }
+
+  .pf-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(190,160,100,0.7);
+    margin-bottom: 20px;
+  }
+
+  .pf-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1.0;
+    color: #e8e0d4;
+    margin-bottom: 8px;
+  }
+
+  .pf-title em {
+    font-style: italic;
+    color: rgba(200,170,110,0.8);
+  }
+
+  .pf-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(200,180,140,0.5);
+    margin-bottom: 32px;
+    letter-spacing: 0.05em;
+  }
+
+  .pf-desc {
+    font-size: 12px;
+    line-height: 1.9;
+    color: rgba(232,224,212,0.55);
+    max-width: 320px;
+    margin-bottom: 40px;
+    letter-spacing: 0.05em;
+  }
+
+  .pf-btn {
+    display: inline-block;
+    padding: 14px 40px;
+    border: 0.5px solid rgba(200,170,100,0.4);
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #c8aa6e;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    background: transparent;
+  }
+
+  .pf-btn:hover {
+    background: rgba(200,170,100,0.08);
+    border-color: rgba(200,170,100,0.7);
+  }
+
+  .pf-bottle-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+  }
+
+  .pf-bottle-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 30px;
+    background: radial-gradient(ellipse, rgba(200,170,100,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(8px);
+  }
+
+  .pf-divider {
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent, rgba(200,170,100,0.2) 30%, rgba(200,170,100,0.2) 70%, transparent);
+    margin: 0 48px;
+  }
+
+  .pf-notes-section {
+    padding: 60px 48px;
+  }
+
+  .pf-section-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(190,160,100,0.5);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .pf-section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: rgba(200,170,100,0.15);
+  }
+
+  .pf-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 0.5px solid rgba(200,170,100,0.12);
+  }
+
+  .pf-note-card {
+    padding: 36px 32px;
+    border-right: 0.5px solid rgba(200,170,100,0.12);
+    cursor: pointer;
+    transition: background 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pf-note-card:last-child { border-right: none; }
+
+  .pf-note-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(200,170,100,0.5), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .pf-note-card:hover::before { transform: scaleX(1); }
+  .pf-note-card:hover { background: rgba(200,170,100,0.03); }
+
+  .pf-note-type {
+    font-size: 8px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(200,170,100,0.5);
+    margin-bottom: 16px;
+  }
+
+  .pf-note-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 300;
+    color: #e8e0d4;
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+
+  .pf-note-desc {
+    font-size: 11px;
+    color: rgba(232,224,212,0.35);
+    line-height: 1.8;
+    letter-spacing: 0.04em;
+  }
+
+  .pf-ingredients {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 20px;
+  }
+
+  .pf-ingredient-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    color: rgba(232,224,212,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  .pf-ingredient-row::before {
+    content: '';
+    width: 18px;
+    height: 0.5px;
+    background: rgba(200,170,100,0.35);
+    flex-shrink: 0;
+  }
+
+  .pf-collection {
+    padding: 60px 48px;
+    border-top: 0.5px solid rgba(200,170,100,0.08);
+  }
+
+  .pf-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(200,170,100,0.06);
+  }
+
+  .pf-col-item {
+    background: #0b0a08;
+    padding: 40px 32px;
+    cursor: pointer;
+    transition: background 0.4s;
+    position: relative;
+  }
+
+  .pf-col-item:hover { background: #110f0c; }
+
+  .pf-col-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: rgba(200,170,100,0.08);
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    line-height: 1;
+  }
+
+  .pf-col-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: #e8e0d4;
+    margin-bottom: 6px;
+  }
+
+  .pf-col-family {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(200,170,100,0.5);
+    margin-bottom: 20px;
+  }
+
+  .pf-col-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: rgba(200,170,100,0.7);
+    margin-top: auto;
+  }
+
+  .pf-footer {
+    padding: 32px 48px;
+    border-top: 0.5px solid rgba(200,170,100,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: rgba(232,224,212,0.2);
+    text-transform: uppercase;
+  }
+
+  .pf-footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 0.35em;
+    color: rgba(232,224,212,0.3);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pf-hero-text > * {
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+  }
+  .pf-eyebrow { animation-delay: 0.1s; }
+  .pf-title { animation-delay: 0.25s; }
+  .pf-subtitle { animation-delay: 0.4s; }
+  .pf-desc { animation-delay: 0.55s; }
+  .pf-btn { animation-delay: 0.7s; }
+
+  .pf-bottle-svg {
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.3s forwards;
+  }
+</style>
+
+<div class="pf-root">
+  <nav class="pf-nav">
+    <div class="pf-logo">Maison Velour</div>
+    <div style="display:flex; gap:32px;">
+      <span>Collection</span>
+      <span>Notes</span>
+      <span>Atelier</span>
+    </div>
+    <div>Paris — Fondée en 1937</div>
+  </nav>
+
+  <section class="pf-hero">
+    <div class="pf-hero-text">
+      <p class="pf-eyebrow">Eau de Parfum — Édition Rare</p>
+      <h1 class="pf-title">Nuit<br><em>Ambrée</em></h1>
+      <p class="pf-subtitle">L'obscurité a son propre parfum</p>
+      <p class="pf-desc">
+        Une composition audacieuse née de la rencontre entre l'oud de Laos 
+        et la rose turque. Un sillage envoûtant qui persiste comme un souvenir 
+        précieux — long, profond, inoubliable.
+      </p>
+      <button class="pf-btn">Découvrir le parfum</button>
+    </div>
+
+    <div class="pf-bottle-wrap">
+      <svg class="pf-bottle-svg" width="240" height="360" viewBox="0 0 240 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#1a1610;stop-opacity:1"/>
+            <stop offset="40%" style="stop-color:#2a2218;stop-opacity:1"/>
+            <stop offset="100%" style="stop-color:#0f0e0b;stop-opacity:1"/>
+          </linearGradient>
+          <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#8a6a28;stop-opacity:1"/>
+            <stop offset="50%" style="stop-color:#c8aa6e;stop-opacity:1"/>
+            <stop offset="100%" style="stop-color:#6b5020;stop-opacity:1"/>
+          </linearGradient>
+          <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:rgba(200,180,140,0.18);stop-opacity:1"/>
+            <stop offset="50%" style="stop-color:rgba(0,0,0,0);stop-opacity:1"/>
+          </linearGradient>
+          <linearGradient id="liq" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#4a2e12;stop-opacity:0.7"/>
+            <stop offset="100%" style="stop-color:#2a1608;stop-opacity:0.9"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Cap -->
+        <rect x="96" y="28" width="48" height="52" rx="4" fill="url(#gold)"/>
+        <rect x="100" y="30" width="8" height="48" rx="2" fill="rgba(255,220,150,0.15)"/>
+
+        <!-- Neck -->
+        <rect x="104" y="78" width="32" height="28" rx="2" fill="url(#bg1)"/>
+        <rect x="102" y="74" width="36" height="8" rx="1" fill="url(#gold)"/>
+
+        <!-- Collar -->
+        <rect x="98" y="102" width="44" height="6" rx="1" fill="url(#gold)"/>
+
+        <!-- Body -->
+        <rect x="72" y="107" width="96" height="190" rx="6" fill="url(#bg1)"/>
+
+        <!-- Liquid inside -->
+        <rect x="74" y="160" width="92" height="135" rx="4" fill="url(#liq)"/>
+
+        <!-- Shine on bottle -->
+        <rect x="72" y="107" width="40" height="190" rx="6" fill="url(#shine)"/>
+
+        <!-- Label area -->
+        <rect x="84" y="138" width="72" height="90" rx="2" fill="rgba(10,9,7,0.6)" stroke="rgba(200,170,100,0.3)" stroke-width="0.5"/>
+
+        <!-- Label text -->
+        <text x="120" y="168" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="13" font-weight="300" fill="rgba(200,170,100,0.85)" letter-spacing="3">MAISON</text>
+        <text x="120" y="184" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="8" font-weight="300" fill="rgba(200,170,100,0.45)" letter-spacing="4">VELOUR</text>
+
+        <line x1="96" y1="192" x2="144" y2="192" stroke="rgba(200,170,100,0.25)" stroke-width="0.5"/>
+
+        <text x="120" y="207" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="16" fill="rgba(232,224,212,0.9)">Nuit Ambrée</text>
+
+        <line x1="96" y1="215" x2="144" y2="215" stroke="rgba(200,170,100,0.25)" stroke-width="0.5"/>
+
+        <text x="120" y="225" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="7" fill="rgba(200,170,100,0.4)" letter-spacing="2">EAU DE PARFUM</text>
+
+        <!-- Bottom accent -->
+        <rect x="80" y="295" width="80" height="3" rx="1" fill="url(#gold)" opacity="0.4"/>
+        <rect x="72" y="293" width="96" height="4" rx="1" fill="url(#gold)" opacity="0.2"/>
+
+        <!-- Decorative dots on cap -->
+        <circle cx="104" cy="50" r="1.5" fill="rgba(255,220,150,0.5)"/>
+        <circle cx="136" cy="50" r="1.5" fill="rgba(255,220,150,0.5)"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="pf-divider"></div>
+
+  <section class="pf-notes-section">
+    <div class="pf-section-label">La pyramide olfactive</div>
+    <div class="pf-notes-grid">
+      <div class="pf-note-card">
+        <p class="pf-note-type">Notes de tête</p>
+        <h3 class="pf-note-name">Bergamote<br>& Poivre</h3>
+        <p class="pf-note-desc">Ouverture vive et épicée, les premières 15 minutes révèlent une fraîcheur aromatique.</p>
+        <div class="pf-ingredients">
+          <div class="pf-ingredient-row">Bergamote de Calabre</div>
+          <div class="pf-ingredient-row">Poivre rose</div>
+          <div class="pf-ingredient-row">Cardamome verte</div>
+        </div>
+      </div>
+      <div class="pf-note-card">
+        <p class="pf-note-type">Notes de cœur</p>
+        <h3 class="pf-note-name">Rose<br>& Safran</h3>
+        <p class="pf-note-desc">Le cœur floral épicé dévoile l'âme du parfum après l'évaporation des notes de tête.</p>
+        <div class="pf-ingredients">
+          <div class="pf-ingredient-row">Rose turque absolue</div>
+          <div class="pf-ingredient-row">Safran d'Iran</div>
+          <div class="pf-ingredient-row">Iris de Florence</div>
+        </div>
+      </div>
+      <div class="pf-note-card">
+        <p class="pf-note-type">Notes de fond</p>
+        <h3 class="pf-note-name">Oud<br>& Ambre</h3>
+        <p class="pf-note-desc">Le sillage profond et boisé persiste sur la peau de 8 à 12 heures après l'application.</p>
+        <div class="pf-ingredients">
+          <div class="pf-ingredient-row">Oud du Laos</div>
+          <div class="pf-ingredient-row">Ambre gris</div>
+          <div class="pf-ingredient-row">Vétiver de Haïti</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-collection">
+    <div class="pf-section-label">La collection</div>
+    <div class="pf-collection-grid">
+      <div class="pf-col-item">
+        <span class="pf-col-num">01</span>
+        <p class="pf-col-name">Nuit Ambrée</p>
+        <p class="pf-col-family">Oriental — Boisé</p>
+        <p class="pf-col-price">€ 340</p>
+      </div>
+      <div class="pf-col-item">
+        <span class="pf-col-num">02</span>
+        <p class="pf-col-name">Aurore Blanche</p>
+        <p class="pf-col-family">Floral — Poudré</p>
+        <p class="pf-col-price">€ 290</p>
+      </div>
+      <div class="pf-col-item">
+        <span class="pf-col-num">03</span>
+        <p class="pf-col-name">Sève Verte</p>
+        <p class="pf-col-family">Chypré — Végétal</p>
+        <p class="pf-col-price">€ 310</p>
+      </div>
+      <div class="pf-col-item">
+        <span class="pf-col-num">04</span>
+        <p class="pf-col-name">Désert Rouge</p>
+        <p class="pf-col-family">Cuiré — Épicé</p>
+        <p class="pf-col-price">€ 380</p>
+      </div>
+      <div class="pf-col-item">
+        <span class="pf-col-num">05</span>
+        <p class="pf-col-name">Lumière d'Aube</p>
+        <p class="pf-col-family">Aquatique — Frais</p>
+        <p class="pf-col-price">€ 265</p>
+      </div>
+      <div class="pf-col-item">
+        <span class="pf-col-num">06</span>
+        <p class="pf-col-name">Nègre Absolu</p>
+        <p class="pf-col-family">Musqué — Boisé</p>
+        <p class="pf-col-price">€ 420</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pf-footer">
+    <div class="pf-footer-logo">Maison Velour</div>
+    <div style="display:flex;gap:32px;">
+      <span>Mentions légales</span>
+      <span>Livraison</span>
+      <span>Contact</span>
+    </div>
+    <div>© 2026 — Paris, France</div>
+  </footer>
+</div>
